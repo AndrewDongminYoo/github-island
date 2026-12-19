@@ -7,8 +7,27 @@ test("saved choice wins; otherwise use the browser language with an English fall
   assert.equal(initialLanguage({ getItem: () => null }, "ko-KR"), "ko");
   assert.equal(initialLanguage({ getItem: () => "invalid" }, "fr-FR"), "en");
   assert.equal(initialLanguage(null, "kok-IN"), "en");
-  assert.equal(initialLanguage({ getItem: () => { throw Error("blocked"); } }, "ko"), "ko");
-  assert.doesNotThrow(() => saveLanguage({ setItem: () => { throw Error("blocked"); } }, "ko"));
+  assert.equal(
+    initialLanguage(
+      {
+        getItem: () => {
+          throw Error("blocked");
+        },
+      },
+      "ko",
+    ),
+    "ko",
+  );
+  assert.doesNotThrow(() =>
+    saveLanguage(
+      {
+        setItem: () => {
+          throw Error("blocked");
+        },
+      },
+      "ko",
+    ),
+  );
 });
 
 test("both languages cover all messages and preserve interpolation", () => {
